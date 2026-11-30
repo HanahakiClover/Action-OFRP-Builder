@@ -44,7 +44,7 @@ on:
           - Alpha
 
       maintainer_patch_version:
-        description: "Input maintainer patch version (for Stable build)"
+        description: "Input maintainer patch version"
         required: false
         type: string
         default: ""
@@ -221,14 +221,12 @@ jobs:
           export FOX_BUILD_TYPE="${{ inputs.build_type }}"
         fi
 
-        if [[ "${{ inputs.build_type }}" == "Stable" ]]; then
-          if [[ -z "${{ inputs.maintainer_patch_version }}" ]]; then
-            echo "::error::Stable builds require a maintainer patch version."
-            exit 1
-          fi
-
-          export FOX_MAINTAINER_PATCH_VERSION="${{ inputs.maintainer_patch_version }}"
+        if [[ -z "${{ inputs.maintainer_patch_version }}" ]]; then
+          echo "::error::Stable builds require a maintainer patch version."
+          exit 1
         fi
+
+        export FOX_MAINTAINER_PATCH_VERSION="${{ inputs.maintainer_patch_version }}"
 
         set -e
 
